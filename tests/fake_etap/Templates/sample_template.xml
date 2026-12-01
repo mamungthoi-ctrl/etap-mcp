@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OLVTemplate Version="21.0.2">
+  <Elements>
+    <Element Type="Bus" ID="Bus1" kV="0.4" X="100" Y="200"/>
+    <Element Type="LVCB" ID="CB1" X="100" Y="260"/>
+    <Element Type="Bus" ID="Bus2" kV="0.4" X="100" Y="320"/>
+  </Elements>
+  <Connections><Conn From="Bus1" To="CB1"/><Conn From="CB1" To="Bus2"/></Connections>
+</OLVTemplate>

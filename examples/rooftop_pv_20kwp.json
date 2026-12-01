@@ -1,0 +1,33 @@
+{
+  "ten": "He dien mat troi mai nha ~20 kWp - bam tai, tua luoi, khong phat nguoc len luoi",
+  "ghi_chu": [
+    "So lieu chi la gia tri khoi dau; chinh theo thuyet minh DATN truoc khi chay Load Flow.",
+    "CB_LUOI va CB_PV la 2 may cat do PLC S7-1200 dong/cat (chuyen nguon tu dong/bang tay).",
+    "Khong phat nguoc: cong suat inverter <= cong suat tai, kiem tra dong cong suat qua CB_LUOI >= 0 sau Load Flow."
+  ],
+  "layout": {
+    "cach_dat": "grid = [hang, cot]; hang tinh tu tren xuong. Doi sang pixel: x = origin_x + cot*col_px, y = origin_y + hang*row_px",
+    "col_px": 170,
+    "row_px": 110
+  },
+  "elements": [
+    {"id": "U1",   "toolbar": "power_grid",  "ten": "LUOI_EVN", "grid": [0, 2], "thong_so": {"kV": 0.4, "che_do": "Swing"}},
+    {"id": "B1",   "toolbar": "bus",         "ten": "B_LUOI",   "grid": [1, 2], "thong_so": {"kV": 0.4}},
+    {"id": "CB1",  "toolbar": "lv_cb",       "ten": "CB_LUOI",  "grid": [2, 2], "thong_so": {"ghi_chu": "PLC dieu khien"}},
+    {"id": "B2",   "toolbar": "bus",         "ten": "B_TAI",    "grid": [3, 2], "thong_so": {"kV": 0.4, "ghi_chu": "thanh cai tai chinh, keo dai sang trai/phai"}},
+    {"id": "CB2",  "toolbar": "lv_cb",       "ten": "CB_PV",    "grid": [4, 1], "thong_so": {"ghi_chu": "PLC dieu khien"}},
+    {"id": "INV1", "toolbar": "inverter",    "ten": "INV_20kW", "grid": [5, 1], "thong_so": {"kW_AC": 20, "kV_AC": 0.4}},
+    {"id": "PV1",  "toolbar": "pv_array",    "ten": "PV_20kWp", "grid": [6, 1], "thong_so": {"kWp": 20, "goc_nghieng_do": 20, "huong": "Nam"}},
+    {"id": "CB3",  "toolbar": "lv_cb",       "ten": "CB_TAI",   "grid": [4, 3]},
+    {"id": "L1",   "toolbar": "lumped_load", "ten": "TAI_NHA",  "grid": [5, 3], "thong_so": {"ghi_chu": "cong suat theo bang phu tai DATN"}}
+  ],
+  "connections": [
+    ["U1", "B1"], ["B1", "CB1"], ["CB1", "B2"],
+    ["B2", "CB2"], ["CB2", "INV1"], ["INV1", "PV1"],
+    ["B2", "CB3"], ["CB3", "L1"]
+  ],
+  "tuy_chon": [
+    {"id": "BAT1", "toolbar": "battery", "ten": "ACQUY", "ghi_chu": "neu mo phong ca bo sac acquy (STM32 boost) thi them DC bus + battery phia DC cua inverter"}
+  ],
+  "nghien_cuu": "Load Flow voi 2 truong hop: (1) PV phat max, tai max; (2) PV = 0 (dem) - tai lay tu luoi qua CB_LUOI."
+}

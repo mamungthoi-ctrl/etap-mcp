@@ -1,0 +1,8 @@
+*.pyc
+__pycache__/
+tests/
+dist/
+.git/
+.gitignore
+.github/
+LICENSE

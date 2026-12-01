@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "etap": {
+      "command": "C:\\ETAP 2102\\ThirdParty\\Python\\Python384\\python.exe",
+      "args": ["C:\\etap-mcp\\server\\etap_mcp_server.py"],
+      "env": {
+        "ETAP_DIR": "C:\\ETAP 2102",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

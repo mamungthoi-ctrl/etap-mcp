@@ -1,0 +1,146 @@
+{
+  "manifest_version": "0.3",
+  "name": "etap-mcp",
+  "display_name": "ETAP MCP (ETAP 21)",
+  "version": "0.1.0",
+  "description": "Kết nối AI với ETAP 21: đọc dữ liệu/chạy study qua etapAPI và vẽ sơ đồ một sợi trực tiếp trên ETAP.",
+  "long_description": "MCP server cho ETAP 21.0.2 (Windows). Chạy bằng Python 3.8.4 đi kèm ETAP nên không cần cài thêm gì. Ba lớp: (1) etapAPI/etapPy - kết nối REST tới DataHub, tự liệt kê các hàm API có trong bản ETAP của bạn, chạy Load Flow, lấy XML sơ đồ; (2) GUI - chụp cửa sổ ETAP, hiệu chuẩn nút toolbar, đặt phần tử và nối dây trên One-Line View; (3) File - đọc/ghi template OLV dạng XML.",
+  "author": {
+    "name": "ETAP MCP (DATN)"
+  },
+  "server": {
+    "type": "python",
+    "entry_point": "server/etap_mcp_server.py",
+    "mcp_config": {
+      "command": "C:\\ETAP 2102\\ThirdParty\\Python\\Python384\\python.exe",
+      "args": [
+        "${__dirname}/server/etap_mcp_server.py"
+      ],
+      "env": {
+        "ETAP_DIR": "${user_config.etap_dir}",
+        "ETAP_API_URL": "${user_config.api_url}",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  },
+  "user_config": {
+    "etap_dir": {
+      "type": "directory",
+      "title": "Thư mục cài ETAP",
+      "description": "Ví dụ C:\\ETAP 2102",
+      "required": false,
+      "default": "C:\\ETAP 2102"
+    },
+    "api_url": {
+      "type": "string",
+      "title": "etapAPI URL (không bắt buộc)",
+      "description": "Để trống; dùng tool etap_discover_api để tìm. Ví dụ https://localhost:PORT",
+      "required": false,
+      "default": ""
+    }
+  },
+  "tools": [
+    {
+      "name": "etap_status",
+      "description": "Environment check: Python used, ETAP folder, workspace, whether the etapPy client is importable, open ETAP windows, API connection and calibrated toolbar buttons."
+    },
+    {
+      "name": "etap_discover_api",
+      "description": "Find the etapAPI (REST, hosted by ETAP DataHub) on this PC: lists ports opened by ETAP processes and probes http/https + swagger paths."
+    },
+    {
+      "name": "etap_connect",
+      "description": "Connect with the etapPy client: etap.api.connect(url)."
+    },
+    {
+      "name": "etap_api_describe",
+      "description": "Introspect the etapPy API: list sections, method signatures and docstrings."
+    },
+    {
+      "name": "etap_api_call",
+      "description": "Call any etapPy method, e.g."
+    },
+    {
+      "name": "etap_rest",
+      "description": "Raw HTTP request to the ETAP DataHub/etapAPI (localhost or LAN only; self-signed https ok)."
+    },
+    {
+      "name": "etap_screenshot",
+      "description": "Bring ETAP to front and capture its window (or the full screen, or a zoomed region)."
+    },
+    {
+      "name": "etap_click",
+      "description": "Click at image coordinates of the latest screenshot (left/right, optional double-click; double-click an element to open its property editor)."
+    },
+    {
+      "name": "etap_drag",
+      "description": "Drag with the left mouse button (connect element pins, move or resize, rubber-band select)."
+    },
+    {
+      "name": "etap_type_text",
+      "description": "Type text (Unicode) into the focused ETAP field."
+    },
+    {
+      "name": "etap_press_keys",
+      "description": "Press key combos, e.g."
+    },
+    {
+      "name": "etap_calibrate",
+      "description": "Remember where ETAP toolbar buttons are (e.g."
+    },
+    {
+      "name": "etap_place_element",
+      "description": "Place one element on the one-line view: clicks its calibrated toolbar button, then clicks the canvas at (x,y)."
+    },
+    {
+      "name": "etap_run_plan",
+      "description": "Run many GUI steps in one call, then return a screenshot."
+    },
+    {
+      "name": "etap_open_project",
+      "description": "Open an ETAP project file (*.OTI) with ETAP."
+    },
+    {
+      "name": "etap_list_files",
+      "description": "List files."
+    },
+    {
+      "name": "etap_read_file",
+      "description": "Read a text/XML file from the workspace, templates or ETAP folder (UTF-8/UTF-16 auto)."
+    },
+    {
+      "name": "etap_write_file",
+      "description": "Write a text/XML file into the workspace or the ETAP Templates folder (e.g."
+    },
+    {
+      "name": "etap_xml_outline",
+      "description": "Summarize a (large) XML file: element paths, counts, attribute names and one sample each."
+    }
+  ],
+  "prompts": [
+    {
+      "name": "ve_so_do_pv_mai_nha",
+      "description": "Vẽ sơ đồ một sợi hệ PV mái nhà bám tải tựa lưới",
+      "arguments": [
+        "ghi_chu"
+      ],
+      "text": "Vẽ sơ đồ PV mái nhà trong ETAP. Ghi chú: ${arguments.ghi_chu}"
+    }
+  ],
+  "keywords": [
+    "etap",
+    "power system",
+    "one-line diagram",
+    "solar",
+    "electrical"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": [
+      "win32"
+    ],
+    "runtimes": {
+      "python": ">=3.8"
+    }
+  }
+}
